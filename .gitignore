@@ -1,0 +1,17 @@
+# build output
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.swp
+/dist/mounts/Control/*.dll
+/dist/mounts/Control/control_files.txt
+# s&box generated
+.sbox/
+*.generated.*
+*.*_c
+!*.shader_c
+# local refs / packages
+/sbox-refs/
+*.zip
