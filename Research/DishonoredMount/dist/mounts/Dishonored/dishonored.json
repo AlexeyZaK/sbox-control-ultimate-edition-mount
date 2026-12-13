@@ -1,0 +1,13 @@
+{
+  "UnitScale": 0.75,
+  "Streaming": 1,
+  "StreamDistance": 30000,
+  "DefaultDraw": 12000,
+  "FlipWinding": 0,
+  "Collision": 1,
+  "Translucent": 1,
+  "Lods": 3,
+  "PerFileScenes": 0,
+  "AllPackagesAsMaps": 0,
+  "LogExports": 0
+}

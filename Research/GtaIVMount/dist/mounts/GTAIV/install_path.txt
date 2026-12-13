@@ -1,0 +1,3 @@
+# Folder of your GTA IV install: the one containing GTAIV.exe, pc\ and common\, or its parent.
+# Read by the mount at startup; overrides Steam detection. Forward or back slashes, quotes optional.
+S:\Grand Theft Auto IV

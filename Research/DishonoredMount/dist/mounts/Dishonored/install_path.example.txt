@@ -1,0 +1,5 @@
+# Optional. The mount finds Dishonored on its own (every Steam library in libraryfolders.vdf, then the usual
+# folders on each drive). Only if that fails: copy this file to install_path.txt next to it and put the game folder
+# on the line below - the one containing DishonoredGame\ and Binaries\ (forward or back slashes, quotes optional).
+# install_path.txt is never shipped in the zip, so your edit survives updates.
+S:\SteamLibrary\steamapps\common\Dishonored

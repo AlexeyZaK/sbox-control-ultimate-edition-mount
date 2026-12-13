@@ -15,3 +15,7 @@ obj/
 # local refs / packages
 /sbox-refs/
 *.zip
+# research mounts (sources only; their dlls ship as release zips)
+/Research/*/dist/mounts/*/*.dll
+/Research/*/Tests/**/bin/
+/Research/*/Tests/**/obj/

@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Builds the precompiled mount assembly that s&box loads from  <sbox>/mounts/GTAIV/package.local.gta4.dll
+    (no editor / project needed). Mirrors what Facepunch's `ProjectBuild` does for the official mounts:
+    assembly name  package.<org>.<ident>, Release, plus the Ident / EngineVersion assembly metadata.
+
+    Needs the .NET 11 SDK and the s&box managed assemblies in $(SboxRefs) (default ~/sbox-refs; see README
+    "Verifying against the real s&box API" for how to build them from github.com/Facepunch/sbox-public).
+
+        dotnet build -c Release                      # -> ../dist/mounts/GTAIV/package.local.gta4.dll
+  -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15</LangVersion>
+    <AssemblyName>package.local.gta4</AssemblyName>
+    <RootNamespace>Sandbox</RootNamespace>
+    <Version>1.0.0</Version>
+    <AssemblyTitle>Grand Theft Auto IV mount for s&amp;box</AssemblyTitle>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <OutputPath>../dist/mounts/GTAIV/</OutputPath>
+    <NoWarn>CS0108;CS1591</NoWarn>
+    <DefineConstants>$(DefineConstants);PRECOMPILED</DefineConstants>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <SboxRefs Condition="'$(SboxRefs)' == ''">$(HOME)/sbox-refs</SboxRefs>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../Code/**/*.cs" />
+    <Compile Include="MountAssemblyInfo.cs" />
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>CompileTime</_Parameter1>
+      <_Parameter2>$([System.DateTime]::UtcNow.ToString("O"))</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Sandbox.Engine" Private="false"><HintPath>$(SboxRefs)/Sandbox.Engine.dll</HintPath></Reference>
+    <Reference Include="Sandbox.System" Private="false"><HintPath>$(SboxRefs)/Sandbox.System.dll</HintPath></Reference>
+    <Reference Include="Sandbox.Mounting" Private="false"><HintPath>$(SboxRefs)/Sandbox.Mounting.dll</HintPath></Reference>
+    <Reference Include="Sandbox.Filesystem" Private="false"><HintPath>$(SboxRefs)/Sandbox.Filesystem.dll</HintPath></Reference>
+    <Reference Include="Sandbox.Reflection" Private="false"><HintPath>$(SboxRefs)/Sandbox.Reflection.dll</HintPath></Reference>
+    <Reference Include="Facepunch.ActionGraphs" Private="false"><HintPath>$(SboxRefs)/Facepunch.ActionGraphs.dll</HintPath></Reference>
+  </ItemGroup>
+
+  <!-- Ship the mount's own assets (shader) next to the dll, like <sbox>/mounts/<Name>/Assets -->
+  <ItemGroup>
+    <None Include="../Assets/**/*" Exclude="../Assets/**/*.meta" Link="Assets/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

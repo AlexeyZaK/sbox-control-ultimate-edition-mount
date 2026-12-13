@@ -1,0 +1,13 @@
+names 76
+imports 15
+exports 17
+mesh_export 7
+tex_d_export 1
+tex_n_export 2
+tex_x_export 15
+tex_r_export 16
+mic_export 6
+mat_export 3
+tex_d_mips 3
+tex_x_mip0 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+tex_r_mips 8
